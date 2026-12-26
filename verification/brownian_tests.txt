@@ -1,0 +1,9 @@
+trace contraction 0.0
+rotation and drift identity, |Tr|^2 test, relative 1.9669253992701915e-15
+sphere generator, absolute 3.552713678800501e-15
+r 2E[(m^2-1)log norm], comparison integral for the bulk term
+2 0.583361289
+4 0.645833333
+8 0.661458333
+16 0.665364583
+32 0.666341146

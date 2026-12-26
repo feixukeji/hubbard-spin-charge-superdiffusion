@@ -1,0 +1,7 @@
+averaged derivative  3.331e-16
+momentum continuity  4.005e-15
+separated ends integration  7.090e-16
+average test vector  1.939e-18
+Fejer spectral  1.388e-17
+Kubo area  6.939e-17
+fiber identity  1.388e-16

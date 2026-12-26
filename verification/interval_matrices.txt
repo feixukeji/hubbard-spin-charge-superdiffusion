@@ -1,0 +1,22 @@
+ring L=4 mu=.39, U beta chi normalized_J_M_X3 tracial_distant
+    4    0 0.125 -0.15625 -0.0625
+    4    1 0.148306649 -0.119376134 -0.0625
+    4    4 0.0806062021 -0.0519806428 -0.0625
+ -2.5    0 0.125 0.25 0.1
+ -2.5    1 0.0506202031 0.714896795 0.1
+ -2.5    4 0.0046281137 9.90476369 0.1
+degree 1  0.000e+00
+degree 2  1.665e-16
+degree 3  1.943e-16
+rod support  1.110e-16
+cyclic trace degree 1  0.000e+00
+cyclic trace degree 2  0.000e+00
+cyclic trace degree 3  1.110e-16
+Hermitian trace  0.000e+00
+spin scalar  0.000e+00
+Hermitian cyclic conservation  1.110e-16
+degree 4 residual  4.684e-17
+marked distant pair  0.000e+00
+degree 4 centering  8.674e-18
+J-S summed  6.245e-17
+stationarity of degree 4  3.469e-18
