@@ -2,7 +2,7 @@
 
 Xulei Sun (Yale University) and Ruiyang Hu (Shanghai Jiao Tong University)
 
-[Paper (PDF)](main.pdf) · [LaTeX source](main.tex) · [Figure source](loops.tex) · [Numerical checks](verification/)
+[Paper, version 2](main.pdf) · [LaTeX source](main.tex) · [Figure source](loops.tex) · [Lean proofs](lean/) · [Numerical checks](verification/)
 
 ## Result
 
@@ -16,6 +16,30 @@ Let $E(t)$ be the change in the second spatial moment of the symmetrised equilib
 - The Drude weight vanishes. The regular Kubo conductivity at zero frequency grows at least as $c\epsilon^{-1/5}$ under Abel broadening. The Einstein diffusion coefficient diverges.
 
 Lemma 1.2 gives the current overlap using loops of singly occupied sites. Section 6 explains the ensemble and conductivity conventions. Sections 7–9 prove the individual-time lower bound.
+
+## Lean formalization
+
+Xulei Sun (Yale University) and Ruiyang Hu (Shanghai Jiao Tong University) wrote the paper and the Lean formalization.
+
+The main theorem is `Hubbard.Paper.theorem11`. Its hypotheses are positive inverse temperature, nonzero interaction and the vanishing field for the chosen channel. The proof starts with finite Fock matrices, takes the thermodynamic limit at fixed displacement and time, and proves the transport bounds for the resulting correlations.
+
+See [the statements](lean/Hubbard/Statement.lean), [the proofs](lean/Hubbard/Paper.lean) and [the paper-to-Lean correspondence](lean/COVERAGE.md). The correspondence includes the numbered lemmas and propositions, Sections 2 and 6, and the proof of the classical estimates.
+
+The project pins Lean 4.36.0 and Mathlib v4.36.0. From the repository root, with elan and Python 3.9 or later:
+
+```sh
+cd lean
+lake build mathlib
+python3 check.py -j 4
+```
+
+The `lake build mathlib` step is only needed to prepare dependencies. With those dependencies already built in `.lake/packages`, run `python3 check.py -j 4` directly from `lean/`. The command compiles the entire project and checks every project declaration, including private declarations. See the [build guide](lean/README.md) and [audit output](lean/audit-output.txt).
+
+On x86-64 Linux with Python 3.9.21, four workers and prebuilt dependencies, a clean build of this repository compiled 771 modules in 1,075.1 seconds (59 warnings, 0 errors). The audit took 20.9 seconds and checked 16,483 declarations. It found no project axioms. The only axiom dependencies were `propext`, `Classical.choice` and `Quot.sound`.
+
+## Version 2
+
+Version 2 adds the Lean proofs and corrects a sign in an intermediate formula of Section 7.3. The theorem, lemmas and propositions are unchanged.
 
 ## Build the paper
 

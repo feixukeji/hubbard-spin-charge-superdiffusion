@@ -53,7 +53,7 @@
 \author{Ruiyang Hu}
 \address{Shanghai Jiao Tong University}
 \email{huruiyang@sjtu.edu.cn}
-\date{}
+\date{Version 2, December 2026}
 \begin{document}
 \begin{abstract}
 Both spin and charge transport in the half-filled Hubbard chain at zero field are superdiffusive for every nonzero interaction and every fixed positive temperature. For the change $E(t)$ in the second spatial moment of either equilibrium correlation, we prove
@@ -152,6 +152,8 @@ The key idea is to draw only the singly occupied parts of an imaginary-time path
 The proof uses this overlap twice. First we average $Y_R$ in time. Its derivative has a current at one site and a spin far away. Integrating by parts moves both ends of this product and gives a bound in terms of $E_*$ itself. This is the strategy of Kuang and Yu~\cite{KY} and Kuang~\cite{K}. Second, to test the current at every late time we construct scalar polynomials on a ring and multiply them by the total spin. Their current overlaps converge to drift derivatives of a random matrix trace, with prefactor $b/(2\chi)$. A sum over scales makes the ratio of overlap to norm grow.
 
 Between the two lower bounds we prove the upper bound. We adapt the cubic primitive and scale iteration of~\cite{KY} to correlated Gibbs states. At each step we subtract thermal pair expectations and control products with a growing number of spins. The resulting power saving also controls the error from using approximate conservation on the ring. We are not aware of an earlier microscopic proof of the all-time divergence or of the two-sided power bounds on the time average for the finite-temperature Hubbard chain.
+
+Theorem~\ref{main} and the numbered lemmas and propositions are also proved in Lean~4. Section~\ref{checks} gives the correspondence.
 
 \begin{center}
 \small
@@ -843,7 +845,7 @@ where the two endpoint sequences are supported on sites and bonds. Their entries
 \end{align*}
 For endpoints $l,r$, $\D_I M=0$ and $\D_I Y=2(\Sg_l-\Sg_r)/U$. Hence $(\D_I Z)^a/4=\epsilon_{abc}[S_l^b-S_r^b,Y^c]/(2\ii U)$. The spin pairs give
 \[
- \big(\Sg_l\times(M-\Sg_l)+(M-\Sg_r)\times\Sg_r\big)/(2U).
+ \big(\Sg_l\times(M-\Sg_l)-(M-\Sg_r)\times\Sg_r\big)/(2U).
 \]
 The bond part gives the length-two terms above. The derivative of the mixed term in the exponential is $\{\aux M,\aux{S_l}-\aux{S_r}\}/(2U)$, where braces denote the anticommutator. Combining the left cross product with the left anticommutator gives $(\aux{S_l})^2/U+\aux{S_l}\,\aux{(M-\Sg_l)}/U$. The right terms give the negative reversed expression. This proves \eqref{ends}, also on a singleton.
 
@@ -1094,6 +1096,9 @@ The site-ordered basis includes the fermionic sign on the periodic bond. In an o
 A check of the current coefficient is available at infinite temperature. The degree-three trace term from a bond and a disjoint spin is
 $-\sum_i\sum_{k\notin\{i,i+1\}}\jg_i\cdot\Sg_k/(4U)$.
 Pairing with $J_L M_L^3$ in the normalised trace and dividing by $(L/8)^2$ gives $-(1-2/L)/(2U)$ by site factorisation. Its limit agrees with $[z^3]\partial_\xi X(z,0)=-m/2$, $b=1/(4U)$ and $\chi=1/8$ in \eqref{mcurrent}. The classical program tests the rotation identity with $|\Tr G|^2$ and evaluates the sphere contribution to \eqref{drift} separately.
+
+\subsection*{Formal proof}
+The directory \texttt{lean/} contains proofs of Theorem~\ref{main}, of all numbered lemmas and propositions, and of the results stated in Sections~\ref{equil} and \ref{response}, in Lean~4.36.0 with Mathlib. The correlations are defined from finite Fock matrices by the thermodynamic limit at fixed displacement and time. The statements are in \texttt{lean/Hubbard/Statement.lean}, and Theorem~\ref{main} is \texttt{Hubbard.Paper.theorem11} in \texttt{lean/Hubbard/Paper.lean}. The file \texttt{lean/COVERAGE.md} lists the declarations for each result. In Section~\ref{classical} the formal proof obtains the angular averages from moment recursions for projected rows in place of heat-kernel regularity, and the polynomial approximation from interpolation at real nodes.
 
 \subsection*{Open questions}
 Does the moment grow as $t^{4/3}$, with dynamical exponent $z=3/2$ and the Kardar--Parisi--Zhang (KPZ) two-point profile? A nearer question is whether one can prove a positive power lower bound on $D(t)$ at every late time. When a field conjugate to the measured density is present, what diffusion remains after the ballistic projection is removed?
